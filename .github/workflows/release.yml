@@ -53,7 +53,7 @@ jobs:
     steps:
       - name: corresponding source of the bundled halo-admin (GPL-3.0)
         run: curl -fsSL -o halo-admin-v1.6.1-source.tar.gz https://github.com/halo-dev/halo-admin/archive/refs/tags/v1.6.1.tar.gz
-      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
