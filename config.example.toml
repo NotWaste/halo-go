@@ -1,0 +1,21 @@
+# Optional config file (./config.toml or HALO_CONFIG=/path/file.toml). Environment variables HALO_* override it.
+addr = "127.0.0.1:8091"
+work_dir = "~/.halo"          # legacy Halo work dir; attachments in upload/
+log_level = "info"
+secret = ""                   # openssl rand -hex 32; signs protected-post unlock cookies
+secure_cookies = true
+trusted_proxies = ["127.0.0.1", "::1"]
+admin_host = ""               # e.g. "admin.example.com" to isolate the admin from public pages
+
+[db]
+host = "127.0.0.1"
+port = 3306
+name = "halodb"
+user = "halo"
+# password = ""               # prefer HALO_DB_PASSWORD
+timezone = "Asia/Shanghai"
+tls = "false"                 # false | true | skip-verify
+read_only = false
+max_open = 4
+max_idle = 2
+conn_lifetime = "5m"

@@ -1,0 +1,45 @@
+# Optional: run MariaDB next to halo-go on the same host.
+#   docker compose -f compose.yaml -f compose.mariadb.yaml up -d --build
+# Put a Halo 1.x dump (*.sql, e.g. from mysqldump/mariadb-dump) into ./initdb before the first start;
+# it is imported once into an empty database volume. Uses HALO_DB_NAME/USER/PASSWORD from .env.
+services:
+  db:
+    image: mariadb:10.11
+    container_name: halo-db
+    restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin"]
+    environment:
+      MARIADB_DATABASE: ${HALO_DB_NAME:-halodb}
+      MARIADB_USER: ${HALO_DB_USER:-halo}
+      MARIADB_PASSWORD: ${HALO_DB_PASSWORD:?set HALO_DB_PASSWORD in .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - backend                                   # not on the proxy-facing network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    mem_limit: 512m
+
+  halo:
+    environment:
+      HALO_DB_HOST: db
+      HALO_DB_PORT: "3306"
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+
+networks:
+  backend:
+    internal: true                                # no outbound traffic from the database
+
+volumes:
+  db-data:

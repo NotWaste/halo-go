@@ -1,0 +1,42 @@
+{{define "sheet"}}{{template "head" .}}
+{{template "sidebar" .}}
+<div class="main">
+    {{template "page-top" .}}
+    <div class="autopagerize_page_element">
+        <div class="content">
+            <div class="post-page">
+                {{- with .Post}}
+                <div class="post animated fadeInDown">
+                    <div class="post-title">
+                        <h3>
+                            <a>{{.Title}}</a>
+                        </h3>
+                    </div>
+                    <div class="post-content">
+                        {{.Content}}
+                    </div>
+                    <div class="post-footer">
+                        <div class="meta">
+                            <div class="info">
+                                <i class="fa fa-sun-o"></i>
+                                <span class="date">{{date .CreateTime}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{- end}}
+                <div class="share" style="display: inline-flex">
+                    <div class="weibo">
+                        <a href="https://service.weibo.com/share/share.php?url={{.Post.ShareURL}}&amp;title={{.Post.Title}}"
+                           target="_blank" rel="noopener noreferrer" class="fa fa-weibo"></a>
+                    </div>
+                    <div class="twitter">
+                        <a href="https://twitter.com/intent/tweet?url={{.Post.ShareURL}}&amp;text={{.Post.Title}}" target="_blank" rel="noopener noreferrer"
+                           class="fa fa-twitter"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{template "footer" .}}{{end}}

@@ -1,0 +1,71 @@
+{{define "index"}}{{template "head" .}}
+{{template "sidebar" .}}
+<div class="main">
+    {{template "page-top" .}}
+    <div class="autopagerize_page_element">
+        <div class="content">
+            {{- template "post-entries" .}}
+            {{- template "pagination" .}}
+        </div>
+    </div>
+</div>
+{{template "footer" .}}{{end}}
+
+{{define "list"}}{{template "head" .}}
+{{template "sidebar" .}}
+<div class="main">
+    {{template "page-top" .}}
+    <div class="autopagerize_page_element">
+        <div class="content">
+            {{- if or .Posts (not .IsSearch)}}
+            {{- template "post-entries" .}}
+            {{- template "pagination" .}}
+            {{- else}}
+            <div class="post">
+                <h3 class="page-title">没有找到任何东西！</h3>
+            </div>
+            {{- end}}
+        </div>
+    </div>
+</div>
+{{template "footer" .}}{{end}}
+
+{{define "post-entries"}}
+{{- range .Posts}}
+<div class="post animated fadeInDown">
+    <div class="post-title">
+        <h3>
+            <a href="{{.FullPath}}">{{.Title}}</a>
+        </h3>
+    </div>
+    <div class="post-content">
+        <div class="p_part">
+            <p>{{.Summary}}...</p>
+        </div>
+        <div class="p_part">
+            <p></p>
+        </div>
+    </div>
+    {{template "post-meta" .}}
+</div>
+{{- end}}
+{{- end}}
+
+{{define "pagination"}}
+{{- if or .PrevPage .NextPage}}
+<div class="pagination">
+    <ul class="clearfix">
+        {{- if .PrevPage}}
+        <li class="pre pagbuttons">
+            <a class="btn" role="navigation" href="{{.PrevPage}}">上一页</a>
+        </li>
+        {{- end}}
+        {{- if .NextPage}}
+        <li class="next pagbuttons">
+            <a class="btn" role="navigation" href="{{.NextPage}}">下一页</a>
+        </li>
+        {{- end}}
+    </ul>
+</div>
+{{- end}}
+{{- end}}

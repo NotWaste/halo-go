@@ -1,0 +1,16 @@
+bin/
+.git/
+.github/
+.idea/
+.vscode/
+*.pid
+config.toml
+.env
+.env.*
+*.env
+!.env.example
+initdb/
+__pycache__/
+*.pyc
+*.sql
+*.sql.gz

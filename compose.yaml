@@ -1,0 +1,34 @@
+services:
+  halo:
+    image: ${HALO_IMAGE:-halo-go:local}   # set HALO_IMAGE=notwaste/halo-go:<tag> to use a published image
+    build: .                              # used by `docker compose up -d --build`; ignored with --no-build
+    container_name: halo-go
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HALO_ADDR: ":8090"                          # inside the container
+      HALO_WORK_DIR: /data
+      HALO_TRUSTED_PROXIES: "127.0.0.1,::1,172.31.254.1"   # host reverse proxy arrives via the network gateway
+    ports:
+      - "127.0.0.1:8090:8090"                     # only the local reverse proxy can reach it
+    networks:
+      - frontend
+    volumes:
+      - ${HALO_DATA:-/root/.halo}:/data           # legacy work dir; see docs/deployment.md for permissions
+    # DB on the Docker host itself? use HALO_DB_HOST=host.docker.internal and uncomment:
+    # extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,noexec,nosuid              # multipart upload spill
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 300m
+    pids_limit: 200
+    stop_grace_period: 30s
+
+networks:
+  frontend:
+    ipam:
+      config:
+        - subnet: 172.31.254.0/29                 # fixed so only its gateway is trusted as a proxy
+          gateway: 172.31.254.1

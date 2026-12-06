@@ -1,0 +1,27 @@
+{{define "links"}}{{template "head" .}}
+{{template "sidebar" .}}
+<div class="main">
+    {{template "page-top" .}}
+    <div class="autopagerize_page_element">
+        <div class="content">
+            <div class="post-page">
+                <div class="post animated fadeInDown">
+                    <div class="post-title">
+                        <h3><a>links</a></h3>
+                    </div>
+                    <div class="post-content">
+                        {{- range .Links}}
+                        <p>
+                            <a href="{{.URL}}" target="_blank" rel="external">{{.Name}}</a>
+                            {{- if .Description}}
+                            – {{.Description}}
+                            {{- end}}
+                        </p>
+                        {{- end}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{template "footer" .}}{{end}}

@@ -1,0 +1,45 @@
+{{define "photos"}}<!DOCTYPE HTML>
+<html>
+<head>
+    <title>图库 - {{.Site.Title}}</title>
+    <meta charset="utf-8" />
+    {{- if .SpiderDisabled}}
+    <meta name="robots" content="none">
+    {{- end}}
+    <meta name="generator" content="halo-go"/>
+    {{- if .Favicon}}
+    <link rel="shortcut icon" type="images/x-icon" href="{{.Favicon}}">
+    {{- end}}
+    {{.CustomHead}}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{.ThemeBase}}/source/plugins/gallery/css/main.css" />
+    <noscript><link rel="stylesheet" href="{{.ThemeBase}}/source/plugins/gallery/css/noscript.css" /></noscript>
+</head>
+<body class="is-loading-0 is-loading-1 is-loading-2">
+<div id="main">
+    <header id="header">
+        <h1>图库</h1>
+        <p>{{.User.Description}}</p>
+    </header>
+    <section id="thumbnails">
+        {{- range .Photos}}
+        <article>
+            <a class="thumbnail" href="{{.URL}}" data-position="left center"><img src="{{.Thumbnail}}" alt="{{.Description}}" /></a>
+            <h2>{{.Name}}</h2>
+            <p>{{.TakeTime}}</p>
+        </article>
+        {{- end}}
+    </section>
+    <footer id="footer">
+        <ul class="copyright">
+            <li>&copy; {{.Site.Title}}.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a>.</li>
+        </ul>
+    </footer>
+</div>
+<script src="{{.ThemeBase}}/source/js/jquery.min.js"></script>
+<script src="{{.ThemeBase}}/source/js/skel.min.js"></script>
+<script src="{{.ThemeBase}}/source/plugins/gallery/js/main.js"></script>
+{{.Statistics}}
+</body>
+</html>
+{{end}}

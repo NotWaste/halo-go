@@ -1,0 +1,30 @@
+{{define "archives"}}{{template "head" .}}
+{{template "sidebar" .}}
+<div class="main">
+    {{template "page-top" .}}
+    <div class="autopagerize_page_element">
+        <div class="content">
+            <div class="archive animated fadeInDown">
+                <ul class="list-with-title">
+                    {{- range .Archives}}
+                    <div class="listing-title">{{.Year}}</div>
+                    <ul class="listing">
+                        {{- range .Posts}}
+                        <div class="listing-item">
+                            <div class="listing-post">
+                                <a href="{{.FullPath}}" title="{{.Title}}">{{.Title}}</a>
+                                <div class="post-time">
+                                    <span class="date">{{date .CreateTime}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {{- end}}
+                    </ul>
+                    {{- end}}
+                </ul>
+            </div>
+            {{- template "pagination" .}}
+        </div>
+    </div>
+</div>
+{{template "footer" .}}{{end}}

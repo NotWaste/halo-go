@@ -1,0 +1,282 @@
+[
+ {
+  "name": "sns",
+  "label": "社交资料",
+  "items": [
+   {
+    "name": "rss",
+    "label": "RSS",
+    "type": "RADIO",
+    "dataType": "BOOL",
+    "defaultValue": true,
+    "placeholder": "",
+    "description": "",
+    "options": [
+     {
+      "label": "开启",
+      "value": true
+     },
+     {
+      "label": "关闭",
+      "value": false
+     }
+    ]
+   },
+   {
+    "name": "twitter",
+    "label": "Twitter",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入 Twitter 用户名即可",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "facebook",
+    "label": "Facebook",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入 Facebook 用户名即可",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "instagram",
+    "label": "Instagram",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入 Instagram 用户名即可",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "dribbble",
+    "label": "Dribbble",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入 Dribbble 用户名即可",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "weibo",
+    "label": "微博",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入微博 Id 即可",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入邮箱地址即可",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "github",
+    "label": "Github",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入 Github 用户名即可",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "qq",
+    "label": "QQ",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入 QQ 号即可",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "telegram",
+    "label": "Telegram",
+    "type": "TEXT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "只需填入 Telegram Id 即可",
+    "description": "",
+    "options": []
+   }
+  ]
+ },
+ {
+  "name": "style",
+  "label": "样式设置",
+  "items": [
+   {
+    "name": "icon",
+    "label": "右上角图标",
+    "type": "ATTACHMENT",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "post_title_uppper",
+    "label": "文章标题大写",
+    "type": "RADIO",
+    "dataType": "BOOL",
+    "defaultValue": true,
+    "placeholder": "",
+    "description": "",
+    "options": [
+     {
+      "label": "开启",
+      "value": true
+     },
+     {
+      "label": "关闭",
+      "value": false
+     }
+    ]
+   },
+   {
+    "name": "blog_title_uppper",
+    "label": "博客标题大写",
+    "type": "RADIO",
+    "dataType": "BOOL",
+    "defaultValue": true,
+    "placeholder": "",
+    "description": "",
+    "options": [
+     {
+      "label": "开启",
+      "value": true
+     },
+     {
+      "label": "关闭",
+      "value": false
+     }
+    ]
+   },
+   {
+    "name": "avatar_circle",
+    "label": "圆形头像",
+    "type": "RADIO",
+    "dataType": "BOOL",
+    "defaultValue": true,
+    "placeholder": "",
+    "description": "",
+    "options": [
+     {
+      "label": "开启",
+      "value": true
+     },
+     {
+      "label": "关闭",
+      "value": false
+     }
+    ]
+   },
+   {
+    "name": "hitokoto",
+    "label": "博客描述开启一言",
+    "type": "RADIO",
+    "dataType": "BOOL",
+    "defaultValue": false,
+    "placeholder": "",
+    "description": "",
+    "options": [
+     {
+      "label": "开启",
+      "value": true
+     },
+     {
+      "label": "关闭",
+      "value": false
+     }
+    ]
+   },
+   {
+    "name": "google_color",
+    "label": "浏览器沉浸颜色",
+    "type": "COLOR",
+    "dataType": "STRING",
+    "defaultValue": "#fff",
+    "placeholder": "",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "scrollbar",
+    "label": "全局滚动条颜色",
+    "type": "COLOR",
+    "dataType": "STRING",
+    "defaultValue": "#3798e8",
+    "placeholder": "",
+    "description": "",
+    "options": []
+   },
+   {
+    "name": "code_pretty",
+    "label": "文章代码高亮主题",
+    "type": "SELECT",
+    "dataType": "STRING",
+    "defaultValue": "",
+    "placeholder": "",
+    "description": "",
+    "options": [
+     {
+      "label": "无",
+      "value": ""
+     },
+     {
+      "label": "Coy",
+      "value": "-coy"
+     },
+     {
+      "label": "Dark",
+      "value": "-dark"
+     },
+     {
+      "label": "Funky",
+      "value": "-funky"
+     },
+     {
+      "label": "Okaidia",
+      "value": "-okaidia"
+     },
+     {
+      "label": "Solarized Light",
+      "value": "-solarizedlight"
+     },
+     {
+      "label": "Tomorrow",
+      "value": "-tomorrow"
+     },
+     {
+      "label": "Twilight",
+      "value": "-twilight"
+     }
+    ]
+   },
+   {
+    "name": "custom",
+    "label": "自定义样式",
+    "type": "TEXTAREA",
+    "dataType": "STRING",
+    "defaultValue": null,
+    "placeholder": "不需要 <style></style> 标签",
+    "description": "",
+    "options": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,49 @@
+{{define "post"}}{{template "head" .}}
+{{template "sidebar" .}}
+<div class="main">
+    {{template "page-top" .}}
+    <div class="autopagerize_page_element">
+        <div class="content">
+            <div class="post-page">
+                {{- with .Post}}
+                <div class="post animated fadeInDown">
+                    <div class="post-title">
+                        <h3>
+                            <a>{{.Title}}</a>
+                        </h3>
+                    </div>
+                    <div class="post-content">
+                        {{.Content}}
+                    </div>
+                    {{template "post-meta" .}}
+                </div>
+                {{- end}}
+                <div class="share" style="display: inline-flex">
+                    <div class="weibo">
+                        <a href="https://service.weibo.com/share/share.php?url={{.Post.ShareURL}}&amp;title={{.Post.Title}}"
+                           target="_blank" rel="noopener noreferrer" class="fa fa-weibo"></a>
+                    </div>
+                    <div class="twitter">
+                        <a href="https://twitter.com/intent/tweet?url={{.Post.ShareURL}}&amp;text={{.Post.Title}}" target="_blank" rel="noopener noreferrer"
+                           class="fa fa-twitter"></a>
+                    </div>
+                </div>
+                <div class="pagination">
+                    <ul class="clearfix">
+                        {{- with .NextPost}}
+                        <li class="next pagbuttons">
+                            <a class="btn" role="navigation" href="{{.FullPath}}" title="{{.Title}}">下一篇</a>
+                        </li>
+                        {{- end}}
+                        {{- with .PrevPost}}
+                        <li class="pre pagbuttons">
+                            <a class="btn" role="navigation" href="{{.FullPath}}" title="{{.Title}}">上一篇</a>
+                        </li>
+                        {{- end}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{template "footer" .}}{{end}}

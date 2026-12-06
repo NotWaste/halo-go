@@ -1,0 +1,48 @@
+halo-go
+Copyright (C) 2026 halo-go contributors
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, version 3 (see LICENSE).
+
+halo-go is an independent reimplementation of the Halo 1.6 blog server. It is not affiliated with
+or endorsed by the Halo project or its authors.
+
+Third-party components distributed with halo-go
+------------------------------------------------
+
+web/admin/
+    halo-admin 1.6.1, the Halo administration console, compiled build distributed unchanged.
+    Copyright (c) Halo contributors. License: GPL-3.0.
+    Corresponding source: https://github.com/halo-dev/halo-admin/tree/v1.6.1 ; every halo-go release also
+    attaches a copy of that source archive (halo-admin-v1.6.1-source.tar.gz) to its GitHub release.
+    Some bundled chunks reference *.LICENSE.txt files that the upstream build did not ship; the licenses
+    of those libraries are listed in the halo-admin source package.json/yarn.lock.
+    The bundle includes third-party libraries under their own licenses (Vue, ant-design-vue, axios,
+    DOMPurify, KaTeX, highlight.js, moment, among others); see the license comments in web/admin/js.
+
+web/themes/anatole/
+    anatole theme for Halo, ported from FreeMarker to Go templates.
+    Original design by Caicai (https://www.caicai.me), from farbox-theme-Anatole
+    (https://github.com/hi-caicai/farbox-theme-Anatole); Halo port by the Halo team
+    (https://github.com/halo-dev/halo-theme-anatole), distributed as part of Halo (GPL-3.0).
+    The "Designed by CaiCai" attribution in the theme footer is retained as requested by the theme.
+
+web/themes/anatole/source/plugins/font-awesome/
+    Font Awesome 4.7 by Dave Gandy. Fonts: SIL OFL 1.1 (full text in fonts/OFL.txt).
+    CSS/LESS/SCSS: MIT.
+
+web/themes/anatole/source/plugins/prism/
+    Prism syntax highlighter. License: MIT.
+
+web/themes/anatole/source/plugins/gallery/ and web/themes/anatole/source/js/{jquery,skel}.min.js
+    "Lens" by HTML5 UP (https://html5up.net). License: CC BY 3.0
+    (https://creativecommons.org/licenses/by/3.0/). jQuery (c) OpenJS Foundation: MIT. skel by @ajlkn: MIT.
+
+internal/admin/data/theme-configurations.json
+    Derived from the anatole theme settings.yaml (Halo project).
+
+Behaviour, database schema and API contracts follow Halo 1.6 (https://github.com/halo-dev/halo,
+GPL-3.0); no Halo Java source code is included.
+
+Go module dependencies are listed in go.mod and are distributed under their respective licenses
+(MIT, BSD-3-Clause, Apache-2.0, MPL-2.0).

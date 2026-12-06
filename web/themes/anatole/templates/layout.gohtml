@@ -1,0 +1,214 @@
+{{define "head"}}<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+    <title>{{.Title}}</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="renderer" content="webkit">
+    <meta name="theme-color" content="{{.Settings.GoogleColor}}">
+    <meta name="author" content="{{.User.Nickname}}" />
+    <meta name="keywords" content="{{.MetaKeywords}}"/>
+    <meta name="description" content="{{.MetaDescription}}" />
+    {{- if .SpiderDisabled}}
+    <meta name="robots" content="none">
+    {{- end}}
+    <meta name="generator" content="halo-go"/>
+    {{- if .Favicon}}
+    <link rel="shortcut icon" type="images/x-icon" href="{{.Favicon}}">
+    {{- end}}
+    {{.CustomHead}}
+    {{if .IsPost}}{{.ContentHead}}{{end}}
+    <link href="{{.ThemeBase}}/source/plugins/font-awesome/css/font-awesome.min.css" type="text/css" rel="stylesheet"/>
+    <link href="{{.ThemeBase}}/source/css/blog_basic.min.css?version=88107691fe" rel="stylesheet">
+    <link href="{{.ThemeBase}}/source/css/style.min.css" type="text/css" rel="stylesheet" />
+    {{- if .IsPost}}
+    <link href="{{.ThemeBase}}/source/plugins/prism/themes/prism{{.Settings.CodePretty}}.css" type="text/css" rel="stylesheet" />
+    <script type="text/javascript" src="{{.ThemeBase}}/source/plugins/prism/prism.min.js"></script>
+    <style>
+        table {
+            border-spacing: 0;
+            border-collapse: collapse;
+            margin-top: 0;
+            margin-bottom: 16px;
+            display: block;
+            width: 100%;
+            overflow: auto;
+
+        }
+        table th {
+            font-weight: 600;
+        }
+        table th,
+        table td {
+            padding: 6px 13px;
+            border: 1px solid #dfe2e5;
+        }
+        table tr {
+            background-color: #fff;
+            border-top: 1px solid #c6cbd1;
+        }
+        table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+    </style>
+    {{- end}}
+
+    <link rel="alternate" type="application/rss+xml" title="atom 1.0" href="{{.AtomURL}}">
+    <style>
+        {{- if not .Settings.PostTitleUpper}}
+        .post .post-title h3 {
+            text-transform: none;
+        }
+        {{- end}}
+        {{- if not .Settings.BlogTitleUpper}}
+        .sidebar .logo-title .title h3 {
+            text-transform: none;
+        }
+        {{- end}}
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+            background-color: #eee;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: {{.Settings.Scrollbar}};
+        }
+        ::-webkit-scrollbar-track {
+            background-color: #eee;
+        }
+        {{.Settings.Custom}}
+    </style>
+</head>
+<body>
+{{end}}
+
+{{define "footer"}}
+<script type="text/javascript">
+    var url = location.href;
+    var urlstatus = false;
+    var navLinks = document.querySelectorAll(".nav li a");
+    navLinks.forEach(function (a) {
+        var href = a.getAttribute('href');
+        if ((url + '/').indexOf(href) > -1 && href != '/') {
+            a.classList.add('current');
+            urlstatus = true;
+        } else {
+            a.classList.remove('current');
+        }
+    });
+    if (!urlstatus && navLinks.length) {
+        navLinks[0].classList.add('current');
+    }
+    {{- if .Settings.Hitokoto}}
+    var xhr = new XMLHttpRequest();
+    xhr.open('get', 'https://v1.hitokoto.cn');
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+            var data = JSON.parse(xhr.responseText);
+            var yiyan = document.getElementById('yiyan');
+            yiyan.innerText = data.hitokoto+"        -「"+data.from+"」";
+        }
+    };
+    xhr.send();
+    {{- end}}
+</script>
+{{.Statistics}}
+</body>
+</html>
+{{end}}
+
+{{define "sidebar"}}
+<div class="sidebar animated fadeInDown">
+    <div class="logo-title">
+        <div class="title">
+            <img src="{{if .Logo}}{{.Logo}}{{else}}{{.User.Avatar}}{{end}}" style="width:127px;{{if .Settings.AvatarCircle}}border-radius:50%{{end}}" />
+            <h3 title="">
+                <a href="{{.URL}}">{{.Site.Title}}</a>
+            </h3>
+            <div class="description">
+                {{- if .Settings.Hitokoto}}
+                <p id="yiyan">获取中...</p>
+                {{- else}}
+                <p>{{.User.Description}}</p>
+                {{- end}}
+            </div>
+        </div>
+    </div>
+    <ul class="social-links">
+        {{- if .Settings.RSS}}
+        <li>
+            <a target="_blank" href="{{.AtomURL}}">
+                <i class="fa fa-rss"></i>
+            </a>
+        </li>
+        {{- end}}
+        {{- range .Settings.Social}}
+        <li>
+            <a target="_blank" href="{{.URL}}">
+                <i class="fa fa-{{.Icon}}"></i>
+            </a>
+        </li>
+        {{- end}}
+    </ul>
+    <div class="footer">
+        <a target="_blank" href="#">
+            <span>Designed by </span>
+            <a href="https://www.caicai.me">CaiCai</a>
+            <div class="by_halo">
+                <a href="https://github.com/halo-dev/halo" target="_blank">Proudly published with Halo&#65281;</a>
+            </div>
+            <div class="footer_text">
+                {{.FooterInfo}}
+            </div>
+        </a>
+    </div>
+</div>
+{{end}}
+
+{{define "page-top"}}
+<div class="page-top animated fadeInDown">
+    <div class="nav">
+        {{- range .Menus}}
+        <li>
+            <a href="{{.URL}}" target="{{.Target}}">{{.Name}} </a>
+        </li>
+        {{- end}}
+    </div>
+    <div class="information">
+        <div class="back_btn">
+            <li>
+                <a onclick="window.history.go(-1)" style="display: none" class="fa fa-chevron-left"></a>
+            </li>
+        </div>
+        <div class="avatar">
+            <img src="{{if .Settings.Icon}}{{.Settings.Icon}}{{else}}{{.User.Avatar}}{{end}}" />
+        </div>
+        <div class="searchbox">
+            <form method="get" action="/search" role="search">
+                <input class="searchtxt" type="search" name="keyword" placeholder="Search" required>
+                <a class="searchbtn" href="#"><i class="fa fa-search"></i></a>
+            </form>
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{define "post-meta"}}
+<div class="post-footer">
+    <div class="meta">
+        <div class="info">
+            <i class="fa fa-sun-o"></i>
+            <span class="date">{{date .CreateTime}}</span>
+            {{- if .Tags}}
+            <i class="fa fa-tag"></i>
+            {{- range .Tags}}
+            <a href="{{.FullPath}}" class="tag">&nbsp;{{.Name}}</a>
+            {{- end}}
+            {{- end}}
+        </div>
+    </div>
+</div>
+{{end}}

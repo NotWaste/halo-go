@@ -1,0 +1,12 @@
+bin/
+config.toml
+*.env
+*.pid
+.idea/
+.vscode/
+*.iml
+.env
+__pycache__/
+*.pyc
+initdb/*
+!initdb/README.md
