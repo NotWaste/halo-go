@@ -7,7 +7,7 @@ require (
 	github.com/go-sql-driver/mysql v1.11.0
 	github.com/pmezard/go-difflib v1.0.0
 	github.com/spf13/viper v1.21.0
-	github.com/yuin/goldmark v1.8.7
+	github.com/yuin/goldmark v1.8.8
 	golang.org/x/crypto v0.60.0
 	golang.org/x/image v0.48.0
 	golang.org/x/sync v0.25.0
